@@ -1,0 +1,262 @@
+# Hypotheses, numbers and the F-ratio {.unnumbered}
+
+```{r}
+#| include: false
+source("R/booktem_setup.R")
+source("R/my_setup.R")
+library(tidyverse)
+library(webexercises)
+library(here)
+```
+
+This page summarises what we covered in the first hour of the
+interactions session, which was done on paper (students with an agreed
+adjustment used a computer). Use it for revision; the full activities
+were worked through in class. The computer work in Posit Cloud is in the
+second hour. Each student worked on a card of their own data, so the
+worked example below uses a different data set.
+
+**Progression:** three hypotheses → three patterns → the numbers R
+prints → does assuming parallel lines make the model significantly
+worse?
+
+## Three hypotheses, three patterns {#sec-int-hyp}
+
+A grassland experiment added fertiliser (F+) and light (L+) to plots in
+all four combinations, a 2 × 2 factorial design, and measured plant
+biomass. Before collecting data, a researcher could hold one of three
+hypotheses:
+
+- **H0:** fertiliser and light have no effect on biomass.
+- **H1:** fertiliser and light have independent effects. Each changes
+  biomass by the same amount whatever the level of the other.
+- **H2:** fertiliser and light interact, positively. Light increases
+  biomass more when fertiliser is also added.
+
+Students plotted three patterns of cell means and matched each to a
+hypothesis. @fig-int-patterns shows them.
+
+```{r}
+#| label: fig-int-patterns
+#| echo: false
+#| fig-cap: "Pattern 1 (H2): the lines are not parallel, and the gap grows with fertiliser. Pattern 2 (H0): flat lines on top of each other. Pattern 3 (H1): parallel lines that are not flat."
+
+patterns <- tibble(
+  pattern = rep(c("Pattern 1", "Pattern 2", "Pattern 3"), each = 4),
+  fert    = rep(c("F-", "F+", "F-", "F+"), times = 3),
+  light   = rep(c("L-", "L-", "L+", "L+"), times = 3),
+  mean    = c(10, 16, 14, 30,
+              12, 12, 12, 12,
+              10, 16, 14, 20)
+)
+
+ggplot(patterns, aes(x = fert, y = mean, colour = light,
+                     linetype = light, group = light)) +
+  geom_point(size = 3) +
+  geom_line() +
+  facet_wrap(~ pattern) +
+  labs(x = "Fertiliser", y = "Mean biomass", colour = "Light",
+       linetype = "Light")
+```
+
+::: {.callout-note}
+## The rule
+H0 predicts flat lines on top of each other. H1 predicts parallel lines:
+the gap between them is the same at both fertiliser levels. H2 predicts
+lines that are not parallel: the gap grows with fertiliser. This session
+tests H1 against H2.
+:::
+
+## Read the numbers from a plot {#sec-int-numbers}
+
+Name the four heights on the plot: Control (F− L−), F only (F+ L−),
+L only (F− L+) and Both (F+ L+). The worked example has Control 20,
+F only 28, L only 24 and Both 40.
+
+```{r}
+#| label: fig-int-example
+#| echo: false
+#| fig-cap: "The worked example. The solid line is L− and the dashed line is L+."
+
+example_means <- tibble(
+  fert  = c("F-", "F+", "F-", "F+"),
+  light = c("L-", "L-", "L+", "L+"),
+  mean  = c(20, 28, 24, 40)
+)
+
+ggplot(example_means, aes(x = fert, y = mean, colour = light,
+                          linetype = light, group = light)) +
+  geom_point(size = 3) +
+  geom_line() +
+  labs(x = "Fertiliser", y = "Mean biomass", colour = "Light",
+       linetype = "Light")
+```
+
+For the model with an interaction, the numbers in R's coefficient table
+are:
+
+| Row in R's output | What it is on the plot                                                       | Calculation                          | Value |
+|-------------------|------------------------------------------------------------------------------|--------------------------------------|-------|
+| (Intercept)       | height of the solid line at F− (the control mean)                            | Control                              | 20    |
+| FertF+            | how far the solid line rises from F− to F+                                   | F only − Control                     | 8     |
+| LightL+           | how far the dashed line sits above the solid line at F−                      | L only − Control                     | 4     |
+| FertF+:LightL+    | how much further the dashed line sits above the solid line at F+ than at F− | (Both − F only) − (L only − Control) | 8     |
+
+R prints these in the `Coefficients` block of `summary()`. The code below
+builds data with these cell means and shows what R prints.
+
+```{r}
+example <- tibble(
+  Fert  = factor(rep(c("F-", "F+", "F-", "F+"), each = 4), levels = c("F-", "F+")),
+  Light = factor(rep(c("L-", "L-", "L+", "L+"), each = 4), levels = c("L-", "L+")),
+  Biomass = rep(c(20, 28, 24, 40), each = 4) + rep(c(-3, 1, 1, 1), times = 4)
+)
+
+summary(lm(Biomass ~ Fert + Light + Fert:Light, data = example))
+```
+
+The `Estimate` column shows 20, 8, 4 and 8. The last row is **not** the
+mean of the F+ L+ plots, which is 40. R reports differences from the
+reference, not predicted means.
+
+::: {.callout-note}
+## The rule
+R's coefficient table reports differences from the reference, not
+predicted means. The intercept is the mean of the reference combination
+(F− L−). Every other row is a difference. The interaction row is a
+difference of differences: how much further the effect of light goes when
+fertiliser is also added. To find a mean, add the estimates that apply to
+that combination. The mean of F+ L+ is the sum of all four estimates:
+20 + 8 + 4 + 8 = 40.
+:::
+
+::: {.webex-check .webex-box}
+**Check your understanding.** In the worked example, the mean of the
+F only plots is `r fitb(28)`. It is the intercept (20) plus the
+`FertF+` estimate of `r fitb(8)`. The mean of the L only plots is the
+intercept plus `r fitb(4)`.
+:::
+
+## Does dropping the interaction matter? {#sec-int-ss}
+
+In R the two models differ by one term in the formula:
+
+```r
+# interaction model (equivalent to Fert * Light)
+lm(Biomass ~ Fert + Light + Fert:Light, data = example)
+
+# additive model
+lm(Biomass ~ Fert + Light, data = example)
+```
+
+If the formula has no interaction term, R still fits the model by
+ordinary least squares (OLS), but it keeps the effect of light the same at
+both fertiliser conditions, and the effect of fertiliser the same at both
+light conditions. The fitted lines are parallel. OLS finds the parallel
+lines that miss the data least.
+
+```{r}
+summary(lm(Biomass ~ Fert + Light, data = example))
+```
+
+The estimates have changed (`FertF+` from 8 to 12, `LightL+` from 4 to
+8), and the intercept is 18, not the control mean of 20. Parallel lines
+cannot pass through all four cell means.
+
+The question is whether this loss of accuracy is statistically
+significant. Accuracy is measured by the residual sum of squares (SS
+residual): the sum of squared distances between the data and the model's
+fitted values. In the worked example each cell has n = 4 plots, so every
+cell mean counts four times. The interaction model fits every cell mean
+exactly, so its SS residual is the variation within the cells, here 48.
+The additive model's fitted values miss the cell means:
+
+| Cell  | Observed mean | Additive fit | Mean − fit | 4 × (mean − fit)² |
+|-------|---------------|--------------|------------|-------------------|
+| F− L− | 20            | 18           | 2          | 16                |
+| F+ L− | 28            | 30           | −2         | 16                |
+| F− L+ | 24            | 26           | −2         | 16                |
+| F+ L+ | 40            | 38           | 2          | 16                |
+| Sum   |               |              |            | 64                |
+
+The additive model's SS residual is therefore 48 + 64 = 112. Students
+then calculated the F-ratio:
+
+| Model       | Residual df | SS residual | Mean square |
+|-------------|-------------|-------------|-------------|
+| Additive    | 13          | 112         |             |
+| Interaction | 12          | 48          | 4           |
+| Difference  | 1           | 64          | 64          |
+| F = 64 ÷ 4  |             |             | 16          |
+
+The critical value for 1 and 12 degrees of freedom is 4.75
+(@fig-int-fdist), so F = 16 lies far in the right-hand tail and the
+p-value is about 0.002. Assuming parallel lines causes a significant drop
+in accuracy, so the interaction model (H2) is kept.
+
+```{r}
+#| label: fig-int-fdist
+#| echo: false
+#| fig-cap: "The F-distribution with 1 and 12 degrees of freedom. The shaded area to the right of the dashed line is 5% of the distribution."
+
+crit <- qf(0.95, df1 = 1, df2 = 12)
+
+tibble(f = seq(0.02, 10, length.out = 400)) |>
+  mutate(density = df(f, df1 = 1, df2 = 12)) |>
+  ggplot(aes(x = f, y = density)) +
+  geom_area(data = ~ filter(.x, f >= crit), fill = "darkorange", alpha = 0.4) +
+  geom_line() +
+  geom_vline(xintercept = crit, linetype = "dashed") +
+  coord_cartesian(ylim = c(0, 1)) +
+  labs(x = "F", y = "Density")
+```
+
+::: {.callout-note}
+## The rule
+F compares two nested models: F = (extra SS ÷ extra df) ÷ MS residual of
+the larger model. A significant F means that assuming parallel lines
+makes the model significantly less accurate, so keep the interaction
+(H2). A non-significant F means the additive model (H1) is adequate. It
+does not prove that there is no interaction. In a balanced design, the
+additive `FertF+` is the average of the two fertiliser effects, and the
+additive `LightL+` is the average of the two light effects.
+:::
+
+::: {.webex-check .webex-box}
+**Check your understanding.** An additive model has SS residual 60 on 13
+degrees of freedom, and the interaction model has SS residual 48 on 12.
+The extra SS is `r fitb(12)`, the residual mean square of the
+interaction model is `r fitb(4)`, and F is `r fitb(3)`. This is
+`r mcq(c(answer = "below", "above"))` the critical value of 4.75.
+:::
+
+## Report it {#sec-int-report}
+
+In the worked example the interaction is significant, so the effect of
+light cannot be described by one number. It is 4 without fertiliser and
+12 with fertiliser (40 − 28).
+
+::: {.callout-note}
+## The rule
+Report effect sizes with their uncertainty, not only F. If the
+interaction is needed, report the effect of each factor at each level of
+the other, from the interaction model. If it is not needed, drop it and
+report the effect of each factor from the additive model.
+:::
+
+## Predictions for hour 2 {#sec-int-predictions}
+
+At the end of the hour you wrote predictions about the full grassland
+experiment (64 plots, 16 in each combination): which of H0, H1 and H2
+the data would fit best, and whether the `LightL+` estimate would be
+smaller or larger in the interaction model than in the additive model if
+H2 were true. Bring them, and your Part A, B and C working, to hour 2.
+Each one is tested there.
+
+## Exit ticket {#sec-int-exit}
+
+The question posed at the end of the hour:
+
+> R's output for the interaction model shows 8 in the FertF+:LightL+ row.
+> A student says: "So the mean of the F+ L+ plots is 8." Explain what is
+> wrong, and say how to get that mean from the output.

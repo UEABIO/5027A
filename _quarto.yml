@@ -67,6 +67,11 @@ book:
         - anova-pre.qmd
         - anova-workshop.qmd
         - anova-computation.qmd
+    - part: "Week Nine"
+      chapters:
+        - interaction-pre.qmd
+        - interaction-workshop.qmd
+        - interaction.qmd
   appendices:
   - projects.qmd
   - import_penguins_data.qmd

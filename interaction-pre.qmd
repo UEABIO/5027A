@@ -1,0 +1,237 @@
+# Multiple predictors and interactions - Pre-reading {.unnumbered}
+
+```{r}
+#| include: false
+source("R/booktem_setup.R")
+source("R/my_setup.R")
+library(tidyverse)
+library(webexercises)
+library(here)
+```
+
+Complete this material before your workshop session. It carries the
+vocabulary you will need in the room.
+
+## Video: when effects combine {#sec-video}
+
+::: {.callout-note}
+## Watch before class
+
+{{< video https://www.youtube.com/embed/EkAQAi3a4js?si=2YZQm52N38vUA7SK >}}
+
+After watching, you should be able to explain what it means when have multiple terms in a single model.
+:::
+
+## Learning outcomes {#sec-outcomes}
+
+**By the end of this week you should be able to:**
+
+1. say what pattern of cell means each of three hypotheses predicts (no
+   effect, independent effects, interaction), and sketch it;
+
+2. read the numbers in R's coefficient table from a plot of cell means,
+   and explain why the interaction row is a difference and not a mean;
+
+3. explain how the additive and interaction formulas differ, and use an
+   F-ratio to decide whether dropping the interaction causes a
+   significant loss of accuracy.
+
+## Reading: two predictors and their interaction {#sec-reading}
+
+### A factorial design {#sec-factorial}
+
+So far each model has had one predictor. Experiments often manipulate
+two factors at once. In a **factorial design** every combination of the
+levels of the factors is applied. This week's data come from a grassland
+experiment in which fertiliser (absent, F−, or added, F+) and light
+(absent, L−, or added, L+) were applied in all four combinations to
+plots, and above-ground biomass was measured.
+
+The four combinations are the control (F− L−), fertiliser only
+(F+ L−), light only (F− L+) and both (F+ L+). The mean of each
+combination is a **cell mean**.
+
+### Three hypotheses, three patterns {#sec-hypotheses}
+
+Before collecting data, a researcher could hold one of three hypotheses:
+
+- **H0:** fertiliser and light have no effect on biomass.
+- **H1:** fertiliser and light have independent effects. Each changes
+  biomass by the same amount whatever the level of the other.
+- **H2:** fertiliser and light interact, positively. Light increases
+  biomass more when fertiliser is also added.
+
+Plot the cell means with fertiliser on the x-axis and a line for each
+light level. H0 predicts flat lines on top of each other. H1 predicts
+parallel lines, because the gap between the lines is the same at both
+fertiliser levels. H2 predicts lines that are not parallel, because the
+gap grows with fertiliser. If the lines cross, the effect of one factor
+changes direction.
+
+### Two formulas {#sec-formulas}
+
+In R, the two models whose lines are parallel or not differ by one term:
+
+```r
+# additive model
+lm(Biomass ~ Fert + Light, data = d)
+
+# interaction model (equivalent to Fert * Light)
+lm(Biomass ~ Fert + Light + Fert:Light, data = d)
+```
+
+If you do not include the interaction term, R still fits the model by
+ordinary least squares (OLS), which chooses the coefficients that give
+the smallest residual sum of squares. But the additive formula keeps the
+effect of light the same at both fertiliser conditions, and the effect of
+fertiliser the same at both light conditions, so the fitted lines are
+parallel. OLS finds the parallel lines that miss the data least.
+
+### Reading the numbers in R's output {#sec-numbers}
+
+Name the four heights on the plot: Control (F− L−), F only (F+ L−),
+L only (F− L+) and Both (F+ L+). Take these cell means: Control 20,
+F only 26, L only 23 and Both 40.
+
+R reports a coefficient table. With the default coding, the rows of the
+interaction model are:
+
+| Row in R's output | What it is on the plot                                                     | Calculation                          |
+|-------------------|----------------------------------------------------------------------------|--------------------------------------|
+| (Intercept)       | the control mean                                                           | Control                              |
+| FertF+            | how far the solid (L−) line rises from F− to F+                            | F only − Control                     |
+| LightL+           | how far the dashed (L+) line sits above the solid line at F−               | L only − Control                     |
+| FertF+:LightL+    | how much further the dashed line sits above the solid line at F+ than at F− | (Both − F only) − (L only − Control) |
+
+With the numbers above, the estimates are 20, 6, 3 and 11.
+
+**R shows differences from the reference, not predicted means.** The
+intercept is the mean of the reference combination. Every other row is a
+difference, and the interaction row is a difference of differences: the
+extra effect of having both treatments, over what the separate effects
+would give. To find the mean of a combination, add the estimates that
+apply to it. The mean of F+ L+ is the sum of all four estimates:
+20 + 6 + 3 + 11 = 40.
+
+In the additive model, the FertF+ and LightL+ rows are not effects at
+the reference level of the other factor. They are averages over both
+levels of the other factor, so the same row label has a different value
+in the two models.
+
+### Does dropping the interaction matter? {#sec-test}
+
+The additive model is the interaction model with the interaction
+removed, so the two are **nested**. Because the additive model forces
+the lines to be parallel, its fitted values miss the cell means, and its
+**residual sum of squares** (SS residual) is larger. The interaction
+model fits each cell mean exactly in a 2 × 2 design, so its SS residual
+is just the variation within the cells.
+
+The question is whether this loss of accuracy is statistically
+significant. The F-ratio is built as in the previous session: the extra
+SS residual of the additive model, divided by the extra degrees of
+freedom, relative to the residual mean square of the interaction model:
+
+$$ F = \frac{(SS_{residual,\,additive} - SS_{residual,\,interaction}) \,/\, (df_{additive} - df_{interaction})}{SS_{residual,\,interaction} \,/\, df_{interaction}} $$
+
+In a 2 × 2 design the two models differ by 1 degree of freedom, and the
+interaction model has N − 4 residual degrees of freedom for N
+observations. A significant F means the additive model is significantly
+less accurate, so the interaction (H2) is needed. A non-significant F
+means the additive model (H1) is adequate. It does not prove that the
+effects are exactly additive: the experiment may simply have been too
+small to detect an interaction.
+
+## Commitment task {#sec-commitment}
+
+::: {.callout-warning}
+## Bring this to class
+
+In an experiment, adding light increases plant growth by 5 units when no
+fertiliser is added, and by 12 units when fertiliser is added. Draw the
+plot you would expect. Which of the three hypotheses does it suggest? How
+would you decide whether the difference between 5 and 12 could be down to
+chance? Write one or two sentences. Do not look this up. There is no
+mark for this and no correct answer is expected; the point is to have
+something concrete to revise in the workshop.
+
+Bring what you wrote to the session, together with a calculator, a
+pencil and a ruler. Bring a laptop too. Hour 1 is on paper, so keep it
+closed until the computer work in Posit Cloud starts in hour 2, unless
+you have an agreed adjustment. If you do, you may use your computer in
+hour 1 for any task on the worksheet.
+:::
+
+## Self-test {#sec-selftest}
+
+::: {.webex-check .webex-box}
+
+**1.** Which hypothesis predicts parallel lines that are not flat?
+
+```{r}
+#| echo: false
+opts_h <- sample(c(
+  answer = "H1: independent effects",
+  "H0: no effect",
+  "H2: a positive interaction",
+  "None of them"
+))
+```
+
+`r longmcq(opts_h)`
+
+**2.** The cell means are Control 30, F only 34, L only 38 and Both 52.
+The effect of light without fertiliser is `r fitb(8)` and with
+fertiliser it is `r fitb(18)`. The interaction is `r fitb(10)`.
+
+**3.** For the same data, the four estimates in R's interaction model are
+30, 4, 8 and 10. The mean of the F+ L+ plots is `r fitb(52)`.
+
+**4.** In R's output for the interaction model, the FertF+:LightL+ row
+shows:
+
+```{r}
+#| echo: false
+opts_row <- sample(c(
+  answer = "a difference of differences: how much further the effect of light goes when fertiliser is also added.",
+  "the predicted mean of the F+ L+ plots.",
+  "the mean of the L+ plots.",
+  "the p-value of the interaction."
+))
+```
+
+`r longmcq(opts_row)`
+
+**5.** Which formula fits the additive model?
+
+```{r}
+#| echo: false
+opts_f <- sample(c(
+  answer = "Biomass ~ Fert + Light",
+  "Biomass ~ Fert + Light + Fert:Light",
+  "Biomass ~ Fert:Light",
+  "Biomass ~ 1"
+))
+```
+
+`r longmcq(opts_f)`
+
+**6.** True or false: in the additive model, R keeps the effect of light
+the same at both fertiliser conditions. `r torf(TRUE)`
+
+**7.** A 2 × 2 experiment has 40 plots. The residual degrees of freedom
+of the interaction model are `r fitb(36)`.
+
+**8.** The additive model has SS residual 130 on 37 degrees of freedom.
+The interaction model has SS residual 100 on 36 degrees of freedom. F is
+`r fitb(10.8, tol = 0.05)`.
+
+`r hide("Explanation")`
+The extra SS is 130 − 100 = 30 on 1 degree of freedom. The residual mean
+square of the interaction model is 100 ÷ 36 = 2.78. F = 30 ÷ 2.78 = 10.8.
+`r unhide()`
+
+**9.** True or false: a non-significant interaction proves that the
+effects are additive. `r torf(FALSE)`
+
+:::

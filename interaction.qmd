@@ -1,0 +1,456 @@
+# Multiple predictors and interactions {.unnumbered}
+
+```{r}
+#| include: false
+library(tidyverse)
+library(webexercises)
+source("R/booktem_setup.R")
+source("R/my_setup.R")
+```
+
+:::{.callout-important}
+## Start here
+
+This page is for **hour 2**. Hour 1 is on paper. Finish the worksheet through the exit ticket first. When the paper work is done, follow the switch box at the end of the worksheet, then return to this page. If you have an agreed adjustment and used your computer in hour 1, carry straight on: log on to Posit Cloud in a new window.
+
+- Keep your worksheet beside you. Several activities send you back to it, as the table below shows.
+- Work in a script, not the console.
+- This session is assessed by a Blackboard test. You will upload photographs of your completed hour 1 **Parts A, B and C** (typed pages are accepted if you used a computer under an adjustment) and the final figure you make in this workshop, and enter values you produce here; these are marked **Record for Blackboard** below. Write your name and student number on your worksheet before you photograph it.
+- Most code chunks contain blanks (`____`) for you to fill in. Solutions are folded: try the task first, then open the fold to check.
+:::
+
+| Worksheet part | Used in this workshop |
+|:---------------|:----------------------|
+| Part A: hypotheses and patterns | Activity 1 |
+| Part B: reading the numbers | Activity 2 |
+| Part C: additive model, SS residual and F | Activities 2 and 3 |
+| Part D: your sentence and predictions | Activities 1, 2 and 4 |
+
+About 35 minutes of this hour is working time: setup (5), Activity 1 (5), Activity 2 (8), Activity 3 (8) and Activity 4 (9). The rest is for explanation and checking. There is an optional extension at the end.
+
+## Introduction
+
+In hour 1 you started from three hypotheses: fertiliser and light have no effect (H0), independent effects (H1), or a positive interaction (H2). In this workshop you carry out a complete analysis of the grassland experiment: visualise the data, fit the models, check the model, test for an interaction, and report the means and effects with 95% confidence intervals.
+
+The two models differ by one term in the formula. If the formula has no interaction term, R still fits the model by ordinary least squares (OLS), but it keeps the effect of light the same at both fertiliser conditions, so the fitted lines are parallel.
+
+```{r}
+#| eval: false
+# interaction model (equivalent to Fert * Light)
+lm(Biomass.m2 ~ Fert + Light + Fert:Light, data = biomass)
+
+# additive model
+lm(Biomass.m2 ~ Fert + Light, data = biomass)
+```
+
+The test for an interaction is whether assuming parallel lines causes a statistically significant drop in the accuracy of the model. Accuracy is measured by the residual sum of squares. The F-ratio is built exactly as in the previous session: the extra residual sum of squares of the additive model, divided by the extra degrees of freedom, relative to the residual mean square of the larger model.
+
+$$ F = \frac{(SS_{residual,\,additive} - SS_{residual,\,interaction}) \,/\, (df_{additive} - df_{interaction})}{SS_{residual,\,interaction} \,/\, df_{interaction}} $$
+
+R labels the residual sum of squares RSS in its model comparison table.
+
+## The data
+
+The data come from an experiment on the above-ground biomass of grassland plots. Two resource additions were applied in every combination: fertiliser (`F-` or `F+`) and light (`L-` or `L+`). This is a fully factorial design. If biomass is limited by soil nutrients, fertiliser should increase it. If it is limited by low light, caused by plant crowding, added light should increase it.
+
+```{r}
+#| echo: false
+downloadthis::download_link(
+  link = "https://raw.githubusercontent.com/UEABIO/5027A/refs/heads/dev/files/biomass.csv",
+  button_label = "Download biomass data as csv",
+  button_type = "success",
+  has_icon = TRUE,
+  icon = "fa fa-save",
+  self_contained = FALSE
+)
+```
+
+## Set up and check the data (about 5 minutes)
+
+**Worksheet needed:** none.
+
+Set up your project in Posit Cloud:
+
+1. Log on to Posit Cloud and open your project for this session, or create a new RStudio project.
+2. In the Files pane, create two folders called `data` and `figures`.
+3. Download `biomass.csv` with the button in the previous section, then upload it to the `data` folder (Files pane, Upload).
+4. Create a new R script (File, New File, R Script) and save it in the project. Type and run your code from the script.
+
+Start your script with the code below. It imports the data, sets `F-` and `L-` as the reference levels so that R matches your worksheet (otherwise R chooses the reference level by sorting the labels, which can differ between computers), and counts the plots in each combination.
+
+```{r}
+#| eval: false
+library(tidyverse)
+library(performance)   # the see and qqplotr packages must also be installed
+
+biomass <- read_csv("data/biomass.csv") |>
+  mutate(Fert  = factor(Fert,  levels = c("F-", "F+")),
+         Light = factor(Light, levels = c("L-", "L+")))
+
+biomass |>
+  count(Fert, Light)
+```
+
+How many plots are there in each combination of fertiliser and light? `r fitb(16)`
+
+## Activity 1: Visualise the data (about 5 minutes)
+
+**Worksheet needed:** Part A (the three patterns) and Part D, question 2 (your prediction of which hypothesis fits).
+
+:::{.task}
+::::{.task-header}
+**Task: predict, then run**
+::::
+
+::::{.task-container}
+
+Look at which hypothesis (H0, H1 or H2) you predicted in Part D, question 2. Then plot the grassland data with a line through the mean of each light level, and decide which of the three patterns from Part A it most resembles.
+
+::::
+:::
+
+```{r}
+#| eval: false
+biomass |>
+  ggplot(aes(x = ____, y = ____, colour = ____, group = ____)) +
+  geom_jitter(width = 0.1, alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", size = 3) +
+  stat_summary(fun = mean, geom = "line")
+```
+
+```{r}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show solution"
+biomass |>
+  ggplot(aes(x = Fert, y = Biomass.m2, colour = Light, group = Light)) +
+  geom_jitter(width = 0.1, alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", size = 3) +
+  stat_summary(fun = mean, geom = "line")
+```
+
+Which pattern does the plot most resemble? `r longmcq(c(answer = "Pattern 1: the dashed line is further above the solid line at F+ than at F-", "Pattern 2: flat lines on top of each other", "Pattern 3: parallel lines"))`
+
+The individual plots vary a lot within each combination. A plot can suggest an interaction, but only a test can tell you whether the pattern is bigger than the variation would produce by chance. Was your Part D, question 2 prediction right? Note it in a comment in your script.
+
+::: {.callout-important}
+## Record for Blackboard
+
+Which hypothesis (H0, H1 or H2) you predicted in Part D, and whether the plot matched it.
+:::
+
+## Activity 2: Fit the models and read summary() (about 8 minutes)
+
+**Worksheet needed:** Part B (reading the numbers), Part C (the additive model) and Part D, question 3 (your prediction about `LightL+`).
+
+```{r}
+#| eval: false
+ls_add <- lm(Biomass.m2 ~ Fert + Light, data = biomass)
+ls_int <- lm(Biomass.m2 ~ Fert + Light + Fert:Light, data = biomass)
+
+summary(ls_int)
+```
+
+You saw this layout in Part B. Find the `Coefficients` block. What does the `(Intercept)` row estimate? `r longmcq(c("The mean biomass across all 64 plots", answer = "The mean biomass of plots with no added fertiliser and no added light", "The mean effect of fertiliser", "The mean biomass of plots with both additions"))`
+
+What does the `FertF+:LightL+` row show? `r longmcq(c("The mean biomass of the F+ L+ plots", answer = "How much further the effect of light goes when fertiliser is also added: a difference of differences", "The mean biomass of the L+ plots", "The p-value of the model"))`
+
+R does not print the mean of the F+ L+ plots. Calculate it by adding the estimates, as you did for the worked example in Part B, then compare it with the mean of the raw data for that combination.
+
+```{r}
+#| eval: false
+sum(coef(ls_int))
+
+biomass |>
+  group_by(Fert, Light) |>
+  summarise(mean = mean(Biomass.m2), .groups = "drop")
+```
+
+What is the mean biomass of the F+ L+ plots, to 1 decimal place? `r fitb(575.0, tol = 0.1)`
+
+Now look at the additive model.
+
+```{r}
+#| eval: false
+summary(ls_add)
+```
+
+What is the `LightL+` estimate in the interaction model, to 1 decimal place? `r fitb(30.1, tol = 0.1)`
+
+What is the `LightL+` estimate in the additive model, to 1 decimal place? `r fitb(77.8, tol = 0.1)`
+
+Why do they differ? `r longmcq(c("The additive model is fitted to fewer plots", answer = "In the interaction model it is the effect of light when no fertiliser is added; in the additive model it is the average effect over both fertiliser levels", "One of the two models is wrong", "The interaction model ignores light"))`
+
+Was your Part D, question 3 prediction about the size of `LightL+` right? Note it in a comment in your script.
+
+::: {.callout-important}
+## Record for Blackboard
+
+The `LightL+` estimate in the additive model, to 1 decimal place, and in the interaction model, to 1 decimal place.
+:::
+
+## Activity 3: Check the model and test for an interaction (about 8 minutes)
+
+**Worksheet needed:** Part C (the F-ratio).
+
+:::{.task}
+::::{.task-header}
+**Task: predict, then run**
+::::
+
+::::{.task-container}
+
+Before you test anything, check the model. Look at the diagnostic plots for the interaction model, as you did in the previous sessions, and decide whether any assumption is clearly violated. `performance::check_model()` draws them.
+
+::::
+:::
+
+```{r}
+#| eval: false
+check_model(ls_int)
+```
+
+How many vertical stripes does the residuals against fitted values panel show? `r fitb(4)`
+
+Why? `r longmcq(c("The model has four predictors", answer = "The model has four fitted values, one for each combination of fertiliser and light", "The plots were arranged in four blocks", "Each stripe is a different level of fertiliser"))`
+
+Now test whether dropping the interaction causes a significant loss of accuracy.
+
+```{r}
+#| eval: false
+anova(ls_add, ls_int)
+```
+
+:::{.task}
+::::{.task-header}
+**Task: fill in the blanks**
+::::
+
+::::{.task-container}
+
+Calculate F yourself from the `RSS` column, as in Part C of your worksheet. The residual degrees of freedom of the larger model are in the table.
+
+::::
+:::
+
+```{r}
+#| eval: false
+rss_add <- ____   # RSS of the additive model
+rss_int <- ____   # RSS of the interaction model
+
+((rss_add - rss_int) / 1) / (rss_int / ____)
+```
+
+```{r}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show solution"
+rss_add <- 550407
+rss_int <- 513998
+
+((rss_add - rss_int) / 1) / (rss_int / 60)
+```
+
+What is F, to 2 decimal places? `r fitb(4.25, tol = 0.01)`
+
+The p-value for the F-test is `r mcq(c("0.004", answer = "0.044", "0.44", "0.94"))`.
+
+Which hypothesis do the data support? `r mcq(c("H0: no effect", "H1: independent effects", answer = "H2: an interaction, although only just"))`
+
+::: {.callout-important}
+## Record for Blackboard
+
+- The F value for the interaction in the grassland data, to 2 decimal places.
+- Your Part D predictions. State whether the plot, the `LightL+` estimates and the F-test matched them.
+:::
+
+## Activity 4: Report the means and effects with 95% intervals (about 9 minutes)
+
+**Worksheet needed:** Part D, question 1 (your report sentence).
+
+The F-test says whether an interaction is needed. It does not say how big anything is. The result you report should be the estimates and their uncertainty: the mean for each combination, and the effects, each with a 95% confidence interval. Because the interaction is needed, they come from the interaction model.
+
+`broom::augment()` makes predictions for new data. Giving it the four combinations of fertiliser and light, and asking for a confidence interval, gives the model's estimated mean for each combination with its 95% interval.
+
+```{r}
+#| eval: false
+cells <- biomass |>
+  distinct(Fert, Light)
+
+cell_estimates <- broom::augment(ls_int, newdata = cells, interval = "confidence")
+
+cell_estimates
+```
+
+What is the lower 95% limit for the mean biomass of the F+ L+ plots, to 1 decimal place? `r fitb(528.7, tol = 0.1)`
+
+:::{.task}
+::::{.task-header}
+**Task: fill in the blanks**
+::::
+
+::::{.task-container}
+
+Make a figure that shows the raw data faintly, and the estimated mean for each combination with its 95% interval. Name the three columns of `cell_estimates` that hold the mean and the lower and upper limits, then save the figure.
+
+::::
+:::
+
+```{r}
+#| eval: false
+biomass |>
+  ggplot(aes(x = Fert, y = Biomass.m2, colour = Light, group = Light)) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.05, dodge.width = 0.3),
+             alpha = 0.3) +
+  geom_pointrange(data = cell_estimates,
+                  aes(y = ____, ymin = ____, ymax = ____),
+                  position = position_dodge(width = 0.3)) +
+  geom_line(data = cell_estimates,
+            aes(y = .fitted),
+            position = position_dodge(width = 0.3)) +
+  labs(x = "Fertiliser", y = "Biomass", colour = "Light")
+
+ggsave("figures/biomass_means_ci.png", width = 6, height = 4)
+```
+
+```{r}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Show solution"
+biomass |>
+  ggplot(aes(x = Fert, y = Biomass.m2, colour = Light, group = Light)) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.05, dodge.width = 0.3),
+             alpha = 0.3) +
+  geom_pointrange(data = cell_estimates,
+                  aes(y = .fitted, ymin = .lower, ymax = .upper),
+                  position = position_dodge(width = 0.3)) +
+  geom_line(data = cell_estimates,
+            aes(y = .fitted),
+            position = position_dodge(width = 0.3)) +
+  labs(x = "Fertiliser", y = "Biomass", colour = "Light")
+
+ggsave("figures/biomass_means_ci.png", width = 6, height = 4)
+```
+
+`ggplot2::ggsave()` saves the most recent plot. It fails if the `figures` folder does not exist, so create the folder first.
+
+Look at the figure. At F-, do the intervals for the L- and L+ means overlap? `r mcq(c(answer = "Yes", "No"))` At F+? `r mcq(c("Yes", answer = "No"))`
+
+Now the effects. In the interaction model, `LightL+` is the effect of light without fertiliser. To get the effect of light with fertiliser, change which level is the reference. `forcats::fct_relevel()` puts the level you name first. `broom::tidy()` with `conf.int = TRUE` gives each coefficient with its 95% interval. The code below collects the three effects you need.
+
+```{r}
+#| eval: false
+biomass_rel <- biomass |>
+  mutate(Fert = fct_relevel(Fert, "F+"))
+
+ls_int_rel <- lm(Biomass.m2 ~ Fert + Light + Fert:Light, data = biomass_rel)
+
+effects <- bind_rows(
+  broom::tidy(ls_int, conf.int = TRUE) |>
+    filter(term == "LightL+") |>
+    mutate(effect = "Light without fertiliser"),
+  broom::tidy(ls_int_rel, conf.int = TRUE) |>
+    filter(term == "LightL+") |>
+    mutate(effect = "Light with fertiliser"),
+  broom::tidy(ls_int, conf.int = TRUE) |>
+    filter(term == "FertF+:LightL+") |>
+    mutate(effect = "Interaction (difference)")
+) |>
+  select(effect, estimate, conf.low, conf.high)
+
+effects
+
+effects |>
+  ggplot(aes(x = estimate, y = effect)) +
+  geom_pointrange(aes(xmin = conf.low, xmax = conf.high)) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  labs(x = "Effect on biomass (with 95% CI)", y = NULL)
+```
+
+What is the effect of light with fertiliser, to 1 decimal place? `r fitb(125.5, tol = 0.1)`
+
+Which of the three 95% intervals include zero? `r longmcq(c("None of them", answer = "Only the effect of light without fertiliser", "Only the interaction", "All of them"))`
+
+::: {.callout-warning}
+Do not conclude that light has no effect because the interval for light without fertiliser includes zero. That is the effect of light only when no fertiliser is added. The effect of light with fertiliser is larger, and its interval does not include zero. When there is an interaction, the effect of one factor depends on the level of the other, so report it at each level.
+:::
+
+:::{.task}
+::::{.task-header}
+**Task: write the results**
+::::
+
+::::{.task-container}
+
+Write three or four sentences reporting the analysis: the means with their intervals, the F-test for the interaction, and the effect of light at each fertiliser level with its interval. Compare your version with your Part D sentence and with the example.
+
+::::
+:::
+
+::: {.callout-tip collapse="true" title="Example results paragraph"}
+Mean biomass was 355.8 g (95% CI 309.5 to 402.1) in the control plots, 449.5 g (403.2 to 495.8) with fertiliser, 385.9 g (339.6 to 432.2) with light and 575.0 g (528.7 to 621.3) with both. There was an interaction between fertiliser and light (F(1, 60) = 4.25, p = 0.044). Without fertiliser, adding light increased mean biomass by 30.1 g (95% CI -35.3 to 95.6). With fertiliser, adding light increased it by 125.5 g (95% CI 60.1 to 191.0). The difference between these effects, the interaction, was 95.4 g (95% CI 2.8 to 188.0), and its interval only just excludes zero, so the evidence for an interaction is borderline.
+:::
+
+::: {.callout-important}
+## Record for Blackboard
+
+- The lower 95% limit for the mean biomass of the F+ L+ plots, to 1 decimal place.
+- The saved figure `biomass_means_ci.png`, and whether the intervals for the L- and L+ means overlap at F- and at F+.
+- The effect of light with fertiliser, to 1 decimal place, and the lower and upper limits of its 95% interval.
+:::
+
+## If you finish early (optional)
+
+::: {.callout-note collapse="true" title="F = t² for the interaction row"}
+The F-test for a single term compares two models that differ by one coefficient, so it matches the squared t statistic of that coefficient in `summary(ls_int)`.
+
+```{r}
+#| eval: false
+summary(ls_int)$coefficients["FertF+:LightL+", "t value"] ^ 2
+```
+
+What do you get, to 2 decimal places? `r fitb(4.25, tol = 0.01)`
+:::
+
+::: {.callout-note collapse="true" title="A continuous predictor and a factor"}
+An interaction can also involve a continuous predictor and a factor. The pollution data record the yield of soya beans (on a log scale) under two watering conditions and different ozone levels.
+
+```{r}
+#| echo: false
+downloadthis::download_link(
+  link = "https://raw.githubusercontent.com/UEABIO/5027A/refs/heads/dev/files/pollution.csv",
+  button_label = "Download pollution data as csv",
+  button_type = "success",
+  has_icon = TRUE,
+  icon = "fa fa-save",
+  self_contained = FALSE
+)
+```
+
+```{r}
+#| eval: false
+pollution <- read_csv("data/pollution.csv")
+
+poll_add <- lm(William ~ O3 + Stress, data = pollution)
+poll_int <- lm(William ~ O3 + Stress + O3:Stress, data = pollution)
+
+anova(poll_add, poll_int)
+```
+
+The F-test for the interaction is F(1, 26) = 0.46, p = 0.50, so there is no evidence that the effect of ozone depends on stress. Drop the interaction and report the additive model.
+
+```{r}
+#| eval: false
+broom::tidy(poll_add, conf.int = TRUE)
+```
+
+The ozone slope is -7.14 per unit (95% CI -9.15 to -5.13). The response is on a log scale, and the data cover ozone levels of only 0.02 to 0.10, so a change of 0.01 is more realistic: about -0.071 (95% CI -0.092 to -0.051). Well-watered plants had a higher log yield than stressed plants by 0.178 (95% CI 0.068 to 0.288).
+:::
+
+## Summary
+
+Three hypotheses give three patterns of cell means: flat lines on top of each other (no effect), parallel lines (independent effects) and non-parallel lines (an interaction). In R, the interaction model is written `Fert + Light + Fert:Light` and the additive model `Fert + Light`. Without the interaction term, R still fits by ordinary least squares, but it keeps the effect of each factor the same at both levels of the other, so the fitted lines are parallel.
+
+R's coefficient table reports differences from the reference combination, not predicted means. The intercept is the mean of the reference combination, each factor row is an effect when the other factor is at its reference level, and the interaction row is a difference of differences. To find the mean of a combination, add the estimates that apply to it.
+
+To test for an interaction, check the model, then compare the residual sums of squares of the two models with an F-ratio: the extra variation, divided by its degrees of freedom, relative to the residual mean square of the larger model. The F-test only says whether an interaction is needed. Report the means and the effects with 95% confidence intervals, from the interaction model if the interaction is needed and from the additive model if it is not, and describe the effect of each factor at each level of the other when there is an interaction.
