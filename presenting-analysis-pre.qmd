@@ -1,0 +1,182 @@
+# Presenting an analysis - Pre-reading {.unnumbered}
+
+```{r}
+#| include: false
+source("R/booktem_setup.R")
+source("R/my_setup.R")
+library(tidyverse)
+library(webexercises)
+library(here)
+```
+
+Complete this material before your workshop session. It carries the
+vocabulary you will need in the room.
+
+## Learning outcomes {#sec-outcomes}
+
+**By the end of this week you should be able to:**
+
+1. decide which measured variables belong in a model, by asking two
+   plain questions about each one;
+
+2. write an analysis plan before seeing the data, and justify each choice
+   in it;
+
+3. record and justify any change you make to your plan;
+
+4. check a model and argue a judgement about whether it is adequate;
+
+5. explain why an estimate with its 95% confidence interval tells a
+   reader more than a p-value, and report results that way.
+
+## Reading: deciding, checking and reporting {#sec-reading}
+
+### The same data, different answers {#sec-many}
+
+So far you have mostly been told which model to fit. In real research
+you choose it, and the choice matters. In one study, 174 teams of
+analysts were given the same ecological datasets and the same questions,
+and their estimates varied widely, largely because of the choices they
+made (Gould et al., 2025). None of those teams was cheating; they made
+different choices that could each be defended.
+
+This session is about making your choices deliberately, before you see
+the data, and recording them so that a reader can see what you did.
+
+### Which variables belong in the model? {#sec-variables}
+
+Your model always contains the treatment: what the experimenter changed.
+Often other variables were measured too. For each one, ask two questions:
+
+1. **Could the treatment have changed it?** If yes, leave it out. Holding
+   it constant would remove part of the very effect you are asking about.
+   For example, if a drug lowers blood pressure and that is how it
+   prevents strokes, a model that holds blood pressure constant will hide
+   the drug's benefit.
+2. **Could it affect the response?** If yes, and the treatment could not
+   have changed it (for example, it was measured before the treatment
+   started), you may include it. It does not change what you are
+   estimating, but it explains some of the variation between individuals,
+   so the estimate becomes more precise.
+
+A variable that is part of the treatment itself, such as how a treatment
+group was defined, adds nothing new and should not be added.
+
+### Plans, changes and logs {#sec-plans}
+
+Writing your plan before you see the data stops the result from shaping
+the method. Once the data arrive you may still need to change the plan,
+for example if a model check fails. That is acceptable, as long as every
+change is recorded with its reason in a **deviation log**. Unrecorded
+changes are what make results untrustworthy.
+
+### Report effects, not just p-values {#sec-effects}
+
+A p-value says how surprising the data would be if there were truly no
+difference. It does not say how big the difference is, or whether it
+matters. It also depends on sample size: with enough data, even a tiny
+difference gives a very small p-value, and with few data, even a large
+difference can give p > 0.05.
+
+An **estimate** gives the size and direction of an effect in real units,
+and its **95% confidence interval** gives the range of effects that are
+compatible with the data. The interval also contains the significance
+test: a 95% interval that excludes zero corresponds to p < 0.05. An
+interval that includes zero is not proof of no effect; look at how wide
+it is.
+
+## Commitment task {#sec-commitment}
+
+::: {.callout-warning}
+## Bring this to class
+
+Male fruit flies were kept for life either with no females, or with
+females that they could mate with. Write one sentence stating the
+question you would ask of this experiment, and list any other variable
+you would want to measure on each fly, with one reason. Do not look this
+up. There is no mark for this and no correct answer is expected; the
+point is to have something concrete to work from in the workshop.
+
+Bring what you wrote to the session, together with a pen. Bring a laptop
+too. Hour 1 is on paper, so keep it closed until the computer work in
+Posit Cloud starts in hour 2, unless you have an agreed adjustment. If
+you do, you may use your computer in hour 1 for any task on the
+worksheet.
+:::
+
+## Self-test {#sec-selftest}
+
+::: {.webex-check .webex-box}
+
+**1.** A drug trial also records each patient's blood pressure during
+treatment. The drug might lower blood pressure. Should blood pressure be
+added to the model that estimates the drug's effect on strokes?
+
+```{r}
+#| echo: false
+opts_bp <- sample(c(
+  answer = "No: the drug could have changed it, so including it could hide part of the drug's effect.",
+  "Yes: every measured variable should be included.",
+  "Yes: it will always make the estimate more precise.",
+  "No: blood pressure cannot affect strokes."
+))
+```
+
+`r longmcq(opts_bp)`
+
+**2.** Patients' ages were recorded before the trial started. Age affects
+stroke risk. Adding age to the model:
+
+```{r}
+#| echo: false
+opts_age <- sample(c(
+  answer = "does not change what is being estimated, but can make the estimate more precise.",
+  "removes part of the drug's effect.",
+  "is never allowed in an experiment.",
+  "always makes the drug's effect larger."
+))
+```
+
+`r longmcq(opts_age)`
+
+**3.** True or false: once you have written an analysis plan, you must
+never change it. `r torf(FALSE)`
+
+`r hide("Explanation")`
+You may change it, for example if a model check fails. What matters is
+that every change is recorded in a deviation log with its reason.
+`r unhide()`
+
+**4.** A study of 10,000 animals finds a difference of 0.1 g in body mass
+(p < 0.001). Which statement is correct?
+
+```{r}
+#| echo: false
+opts_big <- sample(c(
+  answer = "The difference is very precisely estimated, but it may be too small to matter biologically.",
+  "The small p-value shows the effect is large.",
+  "The small p-value shows the effect is important.",
+  "The result must be an error."
+))
+```
+
+`r longmcq(opts_big)`
+
+**5.** A 95% confidence interval for a difference runs from −3 to 12
+days. True or false: this shows there is no difference.
+`r torf(FALSE)`
+
+`r hide("Explanation")`
+The interval includes zero, but it also includes differences as large as
+12 days. The data are compatible with a small decrease, no difference or
+a sizeable increase. That is uncertainty, not evidence of no effect.
+`r unhide()`
+
+:::
+
+## References {#sec-refs}
+
+Gould E, Fraser HS, Parker TH, et al. (2025) Same data, different
+analysts: variation in effect sizes due to analytical decisions in
+ecology and evolutionary biology. *BMC Biology* 23: 35.
+https://doi.org/10.1186/s12915-024-02101-x

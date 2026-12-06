@@ -1,0 +1,119 @@
+# Plan before you look {.unnumbered}
+
+```{r}
+#| include: false
+source("R/booktem_setup.R")
+source("R/my_setup.R")
+library(tidyverse)
+library(webexercises)
+library(here)
+```
+
+This page summarises what we covered in the first hour of the final
+session, which was done on paper (students with an agreed adjustment
+used a computer). Use it for revision; the full activities were worked
+through in class. The computer work in Posit Cloud is in the second
+hour.
+
+**Progression:** question → which variables, and why → a written plan,
+all before the data → then analyse, record any change, and present.
+
+## The study {#sec-pres-study}
+
+Partridge and Farquhar (1981) asked whether sexual activity shortens the
+lives of male fruit flies. Adult males were each kept for life in one of
+five groups: no females (Control); 1 or 8 previously mated females each
+day (Inseminated), which rarely remate; or 1 or 8 new virgin females each
+day (Virgin). For each male the data record the type of female companion
+(the treatment), the number of partners, lifespan in days (the
+response), thorax length in millimetres (body size, fixed before the
+experiment because adult flies do not grow) and the percentage of the day
+spent sleeping (measured during the experiment).
+
+## Which variables belong in the model? {#sec-pres-variables}
+
+Students asked two questions of each extra variable.
+
+| Variable | Could the treatment have changed it? | Could it affect lifespan? | Decision |
+|----------|--------------------------------------|---------------------------|----------|
+| sleep    | Yes: measured during the experiment, and mating might change sleep | Possibly | Leave out |
+| thorax   | No: set before the experiment | Possibly: larger flies may live longer | May include, for precision |
+| partners | It is part of the treatment itself | Yes, as part of the treatment | Leave out |
+
+::: {.callout-note}
+## The rule
+If the treatment could have changed a variable, leave it out: holding it
+constant would remove part of the very effect you are asking about. If a
+variable affects the response but the treatment could not have changed
+it, you may include it: it explains some of the variation between
+individuals, so the estimate becomes more precise. Do not add a variable
+that is part of the treatment itself.
+:::
+
+::: {.webex-check .webex-box}
+**Check your understanding.** A model that includes sleep compares males
+`r mcq(c("of the same body size", answer = "that sleep the same amount", "in the same treatment group"))`.
+That removes any part of the effect of mating that works through sleep.
+:::
+
+## What was wrong with the draft report {#sec-pres-critique}
+
+Pairs marked up a draft results paragraph that contained deliberate
+errors and invented numbers. The errors were:
+
+| Sentence | Error | Fix |
+|----------|-------|-----|
+| 1 | Included sleep, which the treatment could have changed | Leave sleep out, or say the estimate is for males that sleep the same amount |
+| 2 | Called the reference group "mated males"; Control males had no females. Gave only a p-value | Give the Virgin − Control difference in days with its 95% CI |
+| 3 | Treated an interval that includes zero as proof of no effect | Report the estimate and interval, and say which effects the data are compatible with |
+| 4 | Thorax is in millimetres, not micrometres, and a 1-unit change is far outside the observed range | Report the effect for a realistic change, in the right units |
+| 5 | Made a causal claim for sleep, which was measured, not changed by the experimenter | Describe it as an association |
+| 6 | A bar chart of means shows no uncertainty and hides the data | Show estimated means with 95% CIs over the raw data |
+
+::: {.callout-note}
+## The rule
+A good results paragraph names the model and why it was chosen, reports
+each effect as an estimate with its 95% confidence interval and the
+units, says what the reference group is, does not treat an interval that
+includes zero as proof of no effect, and makes causal claims only for
+what the experimenter changed. A good figure shows the estimates with
+their uncertainty, and the data.
+:::
+
+## The plan {#sec-pres-plan}
+
+Each student wrote a plan on their own, before seeing the data: their
+hypothesis, their model as R code, the variables included and left out
+with reasons, the reference group and the row of R's output that holds
+the board number (the Virgin − Control difference), the checks they would
+run, and what they would report. A demonstrator initialled each plan.
+Students also sketched the figure they planned to make.
+
+::: {.callout-note}
+## The rule
+A plan made before you see the data stops the result from shaping the
+method. In hour 2 you may still change the plan, for example if a check
+fails, but every change goes in your deviation log with its reason.
+Changes are allowed; unrecorded changes are not.
+:::
+
+## Exit ticket {#sec-pres-exit}
+
+The question posed at the end of the hour:
+
+> Two students fit `lm(longevity ~ type)` and
+> `lm(longevity ~ type + thorax)`. Which do you expect to give the
+> narrower 95% confidence interval for the Virgin − Control difference,
+> and why?
+
+`r hide("Answer")`
+Usually the model with thorax. Body size explains some of the variation
+in lifespan between males, so less variation is left unexplained, and the
+estimate of the treatment effect is more precise. The two models estimate
+the same thing, because the treatment could not have changed body size.
+`r unhide()`
+
+## References {#sec-pres-refs}
+
+Partridge L, Farquhar M (1981) Sexual activity reduces lifespan of male
+fruitflies. *Nature* 294: 580–582. https://doi.org/10.1038/294580a0

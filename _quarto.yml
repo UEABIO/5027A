@@ -72,6 +72,11 @@ book:
         - interaction-pre.qmd
         - interaction-workshop.qmd
         - interaction.qmd
+    - part: "Week Ten"
+      chapters:
+        - presenting-analysis-pre.qmd
+        - presenting-analysis-workshop.qmd
+        - presenting-analysis.qmd
   appendices:
   - projects.qmd
   - import_penguins_data.qmd

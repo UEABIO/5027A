@@ -1778,6 +1778,281 @@
     ]
   },
   {
+    "objectID": "presenting-analysis-pre.html",
+    "href": "presenting-analysis-pre.html",
+    "title": "Presenting an analysis - Pre-reading",
+    "section": "",
+    "text": "Learning outcomes\nComplete this material before your workshop session. It carries the vocabulary you will need in the room.\nBy the end of this week you should be able to:",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis - Pre-reading"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-pre.html#sec-outcomes",
+    "href": "presenting-analysis-pre.html#sec-outcomes",
+    "title": "Presenting an analysis - Pre-reading",
+    "section": "",
+    "text": "decide which measured variables belong in a model, by asking two plain questions about each one;\nwrite an analysis plan before seeing the data, and justify each choice in it;\nrecord and justify any change you make to your plan;\ncheck a model and argue a judgement about whether it is adequate;\nexplain why an estimate with its 95% confidence interval tells a reader more than a p-value, and report results that way.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis - Pre-reading"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-pre.html#sec-reading",
+    "href": "presenting-analysis-pre.html#sec-reading",
+    "title": "Presenting an analysis - Pre-reading",
+    "section": "Reading: deciding, checking and reporting",
+    "text": "Reading: deciding, checking and reporting\nThe same data, different answers\nSo far you have mostly been told which model to fit. In real research you choose it, and the choice matters. In one study, 174 teams of analysts were given the same ecological datasets and the same questions, and their estimates varied widely, largely because of the choices they made (Gould et al., 2025). None of those teams was cheating; they made different choices that could each be defended.\nThis session is about making your choices deliberately, before you see the data, and recording them so that a reader can see what you did.\nWhich variables belong in the model?\nYour model always contains the treatment: what the experimenter changed. Often other variables were measured too. For each one, ask two questions:\n\n\nCould the treatment have changed it? If yes, leave it out. Holding it constant would remove part of the very effect you are asking about. For example, if a drug lowers blood pressure and that is how it prevents strokes, a model that holds blood pressure constant will hide the drug’s benefit.\n\nCould it affect the response? If yes, and the treatment could not have changed it (for example, it was measured before the treatment started), you may include it. It does not change what you are estimating, but it explains some of the variation between individuals, so the estimate becomes more precise.\n\nA variable that is part of the treatment itself, such as how a treatment group was defined, adds nothing new and should not be added.\nPlans, changes and logs\nWriting your plan before you see the data stops the result from shaping the method. Once the data arrive you may still need to change the plan, for example if a model check fails. That is acceptable, as long as every change is recorded with its reason in a deviation log. Unrecorded changes are what make results untrustworthy.\nReport effects, not just p-values\nA p-value says how surprising the data would be if there were truly no difference. It does not say how big the difference is, or whether it matters. It also depends on sample size: with enough data, even a tiny difference gives a very small p-value, and with few data, even a large difference can give p &gt; 0.05.\nAn estimate gives the size and direction of an effect in real units, and its 95% confidence interval gives the range of effects that are compatible with the data. The interval also contains the significance test: a 95% interval that excludes zero corresponds to p &lt; 0.05. An interval that includes zero is not proof of no effect; look at how wide it is.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis - Pre-reading"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-pre.html#sec-commitment",
+    "href": "presenting-analysis-pre.html#sec-commitment",
+    "title": "Presenting an analysis - Pre-reading",
+    "section": "Commitment task",
+    "text": "Commitment task\n\n\n\n\n\n\nWarningBring this to class\n\n\n\nMale fruit flies were kept for life either with no females, or with females that they could mate with. Write one sentence stating the question you would ask of this experiment, and list any other variable you would want to measure on each fly, with one reason. Do not look this up. There is no mark for this and no correct answer is expected; the point is to have something concrete to work from in the workshop.\nBring what you wrote to the session, together with a pen. Bring a laptop too. Hour 1 is on paper, so keep it closed until the computer work in Posit Cloud starts in hour 2, unless you have an agreed adjustment. If you do, you may use your computer in hour 1 for any task on the worksheet.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis - Pre-reading"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-pre.html#sec-selftest",
+    "href": "presenting-analysis-pre.html#sec-selftest",
+    "title": "Presenting an analysis - Pre-reading",
+    "section": "Self-test",
+    "text": "Self-test\n\n1. A drug trial also records each patient’s blood pressure during treatment. The drug might lower blood pressure. Should blood pressure be added to the model that estimates the drug’s effect on strokes?\n\nYes: every measured variable should be included.No: blood pressure cannot affect strokes.No: the drug could have changed it, so including it could hide part of the drug's effect.Yes: it will always make the estimate more precise.\n\n2. Patients’ ages were recorded before the trial started. Age affects stroke risk. Adding age to the model:\n\nalways makes the drug's effect larger.removes part of the drug's effect.is never allowed in an experiment.does not change what is being estimated, but can make the estimate more precise.\n\n3. True or false: once you have written an analysis plan, you must never change it. \nTRUE\nFALSE\n\n\nExplanation\n\nYou may change it, for example if a model check fails. What matters is that every change is recorded in a deviation log with its reason.\n\n4. A study of 10,000 animals finds a difference of 0.1 g in body mass (p &lt; 0.001). Which statement is correct?\n\nThe small p-value shows the effect is large.The difference is very precisely estimated, but it may be too small to matter biologically.The small p-value shows the effect is important.The result must be an error.\n\n5. A 95% confidence interval for a difference runs from −3 to 12 days. True or false: this shows there is no difference. \nTRUE\nFALSE\n\n\nExplanation\n\nThe interval includes zero, but it also includes differences as large as 12 days. The data are compatible with a small decrease, no difference or a sizeable increase. That is uncertainty, not evidence of no effect.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis - Pre-reading"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-pre.html#sec-refs",
+    "href": "presenting-analysis-pre.html#sec-refs",
+    "title": "Presenting an analysis - Pre-reading",
+    "section": "References",
+    "text": "References\nGould E, Fraser HS, Parker TH, et al. (2025) Same data, different analysts: variation in effect sizes due to analytical decisions in ecology and evolutionary biology. BMC Biology 23: 35. https://doi.org/10.1186/s12915-024-02101-x",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis - Pre-reading"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-workshop.html",
+    "href": "presenting-analysis-workshop.html",
+    "title": "Plan before you look",
+    "section": "",
+    "text": "The study\nThis page summarises what we covered in the first hour of the final session, which was done on paper (students with an agreed adjustment used a computer). Use it for revision; the full activities were worked through in class. The computer work in Posit Cloud is in the second hour.\nProgression: question → which variables, and why → a written plan, all before the data → then analyse, record any change, and present.\nPartridge and Farquhar (1981) asked whether sexual activity shortens the lives of male fruit flies. Adult males were each kept for life in one of five groups: no females (Control); 1 or 8 previously mated females each day (Inseminated), which rarely remate; or 1 or 8 new virgin females each day (Virgin). For each male the data record the type of female companion (the treatment), the number of partners, lifespan in days (the response), thorax length in millimetres (body size, fixed before the experiment because adult flies do not grow) and the percentage of the day spent sleeping (measured during the experiment).",
+    "crumbs": [
+      "Week Ten",
+      "Plan before you look"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-workshop.html#sec-pres-variables",
+    "href": "presenting-analysis-workshop.html#sec-pres-variables",
+    "title": "Plan before you look",
+    "section": "Which variables belong in the model?",
+    "text": "Which variables belong in the model?\nStudents asked two questions of each extra variable.\n\n\n\n\n\n\n\n\nVariable\nCould the treatment have changed it?\nCould it affect lifespan?\nDecision\n\n\n\nsleep\nYes: measured during the experiment, and mating might change sleep\nPossibly\nLeave out\n\n\nthorax\nNo: set before the experiment\nPossibly: larger flies may live longer\nMay include, for precision\n\n\npartners\nIt is part of the treatment itself\nYes, as part of the treatment\nLeave out\n\n\n\n\n\n\n\n\n\nNoteThe rule\n\n\n\nIf the treatment could have changed a variable, leave it out: holding it constant would remove part of the very effect you are asking about. If a variable affects the response but the treatment could not have changed it, you may include it: it explains some of the variation between individuals, so the estimate becomes more precise. Do not add a variable that is part of the treatment itself.\n\n\n\nCheck your understanding. A model that includes sleep compares males \nof the same body size\nthat sleep the same amount\nin the same treatment group. That removes any part of the effect of mating that works through sleep.",
+    "crumbs": [
+      "Week Ten",
+      "Plan before you look"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-workshop.html#sec-pres-critique",
+    "href": "presenting-analysis-workshop.html#sec-pres-critique",
+    "title": "Plan before you look",
+    "section": "What was wrong with the draft report",
+    "text": "What was wrong with the draft report\nPairs marked up a draft results paragraph that contained deliberate errors and invented numbers. The errors were:\n\n\n\n\n\n\n\nSentence\nError\nFix\n\n\n\n1\nIncluded sleep, which the treatment could have changed\nLeave sleep out, or say the estimate is for males that sleep the same amount\n\n\n2\nCalled the reference group “mated males”; Control males had no females. Gave only a p-value\nGive the Virgin − Control difference in days with its 95% CI\n\n\n3\nTreated an interval that includes zero as proof of no effect\nReport the estimate and interval, and say which effects the data are compatible with\n\n\n4\nThorax is in millimetres, not micrometres, and a 1-unit change is far outside the observed range\nReport the effect for a realistic change, in the right units\n\n\n5\nMade a causal claim for sleep, which was measured, not changed by the experimenter\nDescribe it as an association\n\n\n6\nA bar chart of means shows no uncertainty and hides the data\nShow estimated means with 95% CIs over the raw data\n\n\n\n\n\n\n\n\n\nNoteThe rule\n\n\n\nA good results paragraph names the model and why it was chosen, reports each effect as an estimate with its 95% confidence interval and the units, says what the reference group is, does not treat an interval that includes zero as proof of no effect, and makes causal claims only for what the experimenter changed. A good figure shows the estimates with their uncertainty, and the data.",
+    "crumbs": [
+      "Week Ten",
+      "Plan before you look"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-workshop.html#sec-pres-plan",
+    "href": "presenting-analysis-workshop.html#sec-pres-plan",
+    "title": "Plan before you look",
+    "section": "The plan",
+    "text": "The plan\nEach student wrote a plan on their own, before seeing the data: their hypothesis, their model as R code, the variables included and left out with reasons, the reference group and the row of R’s output that holds the board number (the Virgin − Control difference), the checks they would run, and what they would report. A demonstrator initialled each plan. Students also sketched the figure they planned to make.\n\n\n\n\n\n\nNoteThe rule\n\n\n\nA plan made before you see the data stops the result from shaping the method. In hour 2 you may still change the plan, for example if a check fails, but every change goes in your deviation log with its reason. Changes are allowed; unrecorded changes are not.",
+    "crumbs": [
+      "Week Ten",
+      "Plan before you look"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-workshop.html#sec-pres-exit",
+    "href": "presenting-analysis-workshop.html#sec-pres-exit",
+    "title": "Plan before you look",
+    "section": "Exit ticket",
+    "text": "Exit ticket\nThe question posed at the end of the hour:\n\nTwo students fit lm(longevity ~ type) and lm(longevity ~ type + thorax). Which do you expect to give the narrower 95% confidence interval for the Virgin − Control difference, and why?\n\n\n\nAnswer\n\nUsually the model with thorax. Body size explains some of the variation in lifespan between males, so less variation is left unexplained, and the estimate of the treatment effect is more precise. The two models estimate the same thing, because the treatment could not have changed body size.",
+    "crumbs": [
+      "Week Ten",
+      "Plan before you look"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis-workshop.html#sec-pres-refs",
+    "href": "presenting-analysis-workshop.html#sec-pres-refs",
+    "title": "Plan before you look",
+    "section": "References",
+    "text": "References\nPartridge L, Farquhar M (1981) Sexual activity reduces lifespan of male fruitflies. Nature 294: 580–582. https://doi.org/10.1038/294580a0",
+    "crumbs": [
+      "Week Ten",
+      "Plan before you look"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html",
+    "href": "presenting-analysis.html",
+    "title": "Presenting an analysis",
+    "section": "",
+    "text": "Introduction\nAbout 35 minutes of this hour is working time: setup (5), Activity 1 (3), Activity 2 (5), Activity 3 (6), Activity 4 (5), Activity 5 (8) and Activity 6 (5). The last five minutes are the explanation slip, with laptops closed. There are optional extensions at the end.\nIn hour 1 you decided which variables belong in the model and wrote a plan before you saw any data. In this hour you fit that plan, compare it with the best model for the question, check the model, and present the result as one figure and one results paragraph. R does the calculations; the judgements are yours, and they are what this session assesses.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#the-data",
+    "href": "presenting-analysis.html#the-data",
+    "title": "Presenting an analysis",
+    "section": "The data",
+    "text": "The data\nThe data come from an experiment by Partridge and Farquhar (1981) on whether sexual activity shortens the lives of male fruit flies (Drosophila melanogaster). The design is described in Part A of your worksheet.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#set-up-and-check-the-data-about-5-minutes",
+    "href": "presenting-analysis.html#set-up-and-check-the-data-about-5-minutes",
+    "title": "Presenting an analysis",
+    "section": "Set up and check the data (about 5 minutes)",
+    "text": "Set up and check the data (about 5 minutes)\nWorksheet needed: none.\nSet up your project in Posit Cloud:\n\nLog on to Posit Cloud and open your project for this session, or create a new RStudio project.\nIn the Files pane, create two folders called data and figures.\nDownload fruitfly.csv from Blackboard, then upload it to the data folder (Files pane, Upload).\nCreate a new R script (File, New File, R Script) and save it in the project. Type and run your code from the script.\n\nStart your script with the code below. It loads the packages, imports the data and sets the order of the type categories. In a linear model the first category is the reference group, so this order makes Control the reference.\n\nlibrary(tidyverse)\nlibrary(performance)   # the see and qqplotr packages must also be installed\nlibrary(emmeans)\n\ndros_clean &lt;- read_csv(\"data/fruitfly.csv\") |&gt;\n  mutate(type = factor(type,\n                       levels = c(\"Control\",\n                                  \"Inseminated\",\n                                  \"Virgin\")))\n\nThen copy this deviation log into your script, under your code. Every time your analysis departs from your Part D plan, add a line. If nothing changes, say so at the end.\n\n# DEVIATION LOG ----\n# Plan row | What I changed | Why | What it did to my board number\n# e.g. 2   | added thorax   | ... | ...\n#",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#activity-1-check-the-design-about-3-minutes",
+    "href": "presenting-analysis.html#activity-1-check-the-design-about-3-minutes",
+    "title": "Presenting an analysis",
+    "section": "Activity 1: Check the design (about 3 minutes)",
+    "text": "Activity 1: Check the design (about 3 minutes)\nWorksheet needed: Part A (the study).\n\ndros_clean |&gt;\n  group_by(partners, type) |&gt;\n  summarise(n = n())\n\ndros_clean |&gt;\n  ggplot(aes(x = type, y = longevity, fill = type)) +\n  geom_boxplot() +\n  theme_minimal() +\n  theme(legend.position = \"none\")\n\nHow many males are there in each combination of type and partners? \nIs every combination of type and partners present? \nYes\nNo\n\n\nExplanation\n\nPartners = 0 exists only for Control, and partners = 1 or 8 exists only for Inseminated and Virgin. This is one reason partners is not added to the model: it is part of the treatment groups themselves.\n\nDoes anything in the data or the boxplot change your plan? If it does, add a line to your deviation log before you go on.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#activity-2-fit-your-plan-about-5-minutes",
+    "href": "presenting-analysis.html#activity-2-fit-your-plan-about-5-minutes",
+    "title": "Presenting an analysis",
+    "section": "Activity 2: Fit your plan (about 5 minutes)",
+    "text": "Activity 2: Fit your plan (about 5 minutes)\nWorksheet needed: Part D, row 2 (your model).\nFit exactly the model in row 2 of your Part D plan, even if you now think it is wrong. You will compare it with the best model in Activity 3.\n\nmy_model &lt;- lm(longevity ~ ____, data = dros_clean)\n\nbroom::tidy(my_model, conf.int = TRUE)\n\nbroom::tidy() with conf.int = TRUE gives each coefficient with its 95% confidence interval.\nWhat does the typeVirgin row estimate?\n\nThe mean lifespan of Virgin malesThe difference in mean lifespan between Virgin and Control males, in days (holding any other variables in the model constant)The difference between Virgin and Inseminated malesThe p-value for Virgin males\n\nWrite your board number in your script as a comment: the typeVirgin estimate, conf.low and conf.high.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#activity-3-compare-your-plan-with-the-best-model-about-6-minutes",
+    "href": "presenting-analysis.html#activity-3-compare-your-plan-with-the-best-model-about-6-minutes",
+    "title": "Presenting an analysis",
+    "section": "Activity 3: Compare your plan with the best model (about 6 minutes)",
+    "text": "Activity 3: Compare your plan with the best model (about 6 minutes)\nWorksheet needed: Part B (which variables) and Part D (your plan).\nFor the question “does the type of female companion affect male lifespan?”, the best model is:\n\n\nSolution\n\n\nbest_model &lt;- lm(longevity ~ type + thorax, data = dros_clean)\n\nIt follows the two questions from Part B:\n\n\nthorax is included. Adult flies do not grow, so body size was set before the experiment and the treatment could not have changed it. Larger flies may live longer, so including body size explains some of the variation between males and makes the estimates more precise.\n\nsleep is left out. Sleep was measured during the experiment, and mating might change how much a male sleeps. A model that includes sleep compares males at the same amount of sleep, which removes any part of the effect of mating that works through sleep. That answers a narrower question than the one asked.\n\npartners is left out. The experimenter set the number of partners as part of each treatment group, and Control males only ever have 0. Adding it to a model with type would make the typeVirgin row compare Virgin and Control males at 0 partners, a combination that does not exist.\n\nPut the typeVirgin row from both models side by side.\n\nbind_rows(\n  broom::tidy(my_model, conf.int = TRUE) |&gt; mutate(model = \"my plan\"),\n  broom::tidy(best_model, conf.int = TRUE) |&gt; mutate(model = \"best model\")\n) |&gt;\n  filter(term == \"typeVirgin\") |&gt;\n  select(model, estimate, conf.low, conf.high)\n\nIf your plan was the same model, the two rows are identical: say so in your script and go on.\n\n\n\nTask: make a judgement\n\n\nWrite a comment in your script answering each question.\n\nHow far apart are the two estimates, in days? Is that difference large compared with the width of the intervals?\nWhich interval is narrower? Explain why, using what the extra or missing variables do.\nWhich model will you report, and why? You may keep your own model if you can justify it, but say what question it answers.\n\nAdd a line to your deviation log for any change from your plan.\n\n\nIn the rest of this session, final_model is the model you decided to report.\n\nfinal_model &lt;- ____   # best_model, or my_model with a reason in your log\n\n\n\n\n\n\n\nImportantRecord for Blackboard\n\n\n\nThe two typeVirgin rows (your plan and the best model), your answers to the three judgement questions, and your deviation log.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#activity-4-check-the-model-about-5-minutes",
+    "href": "presenting-analysis.html#activity-4-check-the-model-about-5-minutes",
+    "title": "Presenting an analysis",
+    "section": "Activity 4: Check the model (about 5 minutes)",
+    "text": "Activity 4: Check the model (about 5 minutes)\nWorksheet needed: Part D, row 5 (the checks you planned).\nCheck the model before you report any estimates from it, as you did in earlier sessions. performance::check_model() draws the standard diagnostic plots.\n\ncheck_model(final_model, detrend = FALSE)\n\nEach panel has a subtitle that says what a good result looks like.\nIn the residuals against fitted values panel, what would suggest that the spread of the residuals is not the same in every group?\n\nThe points are centred on zeroThe points spread out more at some fitted values than at othersThe points form vertical stripesThere are three groups of points\n\nIn the QQ plot, what would suggest that the residuals are not roughly normal?\n\nThe points lie close to the lineThe points curve away from the line at one or both endsThe points are evenly spacedThe line is diagonal\n\n\n\nTask: make a judgement\n\n\nWrite one sentence in your script for each of: normality of the residuals, equal spread, and influential points. For each, say what you see and whether it matters. Then decide: is this model adequate for reporting estimates and confidence intervals? If you think it is not, say what you would do, and log it.\nThere is no single right answer. A judgement that is clearly argued from what the plots show earns the marks; “looks fine” does not.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#activity-5-effect-sizes-confidence-intervals-and-your-figure-about-8-minutes",
+    "href": "presenting-analysis.html#activity-5-effect-sizes-confidence-intervals-and-your-figure-about-8-minutes",
+    "title": "Presenting an analysis",
+    "section": "Activity 5: Effect sizes, confidence intervals and your figure (about 8 minutes)",
+    "text": "Activity 5: Effect sizes, confidence intervals and your figure (about 8 minutes)\nWorksheet needed: Part C (the errors) and Part E (your sketch).\nWhy report effect sizes and 95% confidence intervals, not just p-values\nSentence 2 of the draft report in Part C said only that Virgin males had “significantly shorter lives (p &lt; 0.001)”. That tells the reader very little.\nWhat a p-value tells you. A p-value says how surprising the data would be if there were truly no difference. It does not say how big the difference is, in which units, or whether it matters biologically.\nA p-value depends on sample size. With enough data, even a tiny difference gives a very small p-value. With few data, even a large difference can give p &gt; 0.05. So a small p-value is not a large effect, and a large p-value is not “no effect”.\nThe table shows three invented studies of a treatment’s effect on lifespan.\n\n\nStudy\nEstimate (days)\n95% CI (days)\np-value\n\n\n\n1 (very large sample)\n2\n1.5 to 2.5\n&lt; 0.001\n\n\n2 (small sample)\n15\n−1 to 31\n0.07\n\n\n3 (moderate sample)\n15\n8 to 22\n&lt; 0.001\n\n\n\nStudy 1 has the smallest p-value. Which study shows the effect that is likely to matter least biologically? \nStudy 1\nStudy 2\nStudy 3\nStudy 2 is “not significant”. Which statement is correct?\n\nStudy 2 shows the treatment has no effectStudy 2's data are compatible with anything from a small harm of 1 day to a large benefit of 31 days, so it is uncertain, not evidence of no effectStudy 2 should be ignoredStudy 2 and Study 1 found the same effect\n\nWhat the estimate and its 95% CI tell you. The estimate gives the size and direction of the effect in real units (days of life). The 95% confidence interval gives the range of effects that are compatible with the data: a narrow interval means a precise estimate, and a wide one means an uncertain estimate. Nothing is lost by reporting them, because the interval also contains the significance test: a 95% interval that excludes zero corresponds to p &lt; 0.05.\nAn interval that includes zero is not proof of no effect. Look at how wide it is. If it runs from −7 to +8 days, the data are compatible with a small harm, no effect or a small benefit. That is uncertainty, which is why sentence 3 of the draft report was wrong.\nOnly the estimate lets a reader judge importance. Whether a difference of 2 days or 15 days matters for a fly is a biological judgement. A reader can only make it if you give the estimate in units, with its interval.\n\n\n\n\n\n\nNoteWhat to report\n\n\n\nFor each effect: the estimate, its 95% confidence interval, the units, and the model it came from. A p-value may be added as supporting information, but never on its own.\n\n\nYour figure\nemmeans::emmeans() gives the model’s estimated mean for each type, with a 95% confidence interval. Where the model includes body size, it gives each type’s mean for a male of average body size.\n\nmeans &lt;- emmeans(final_model, specs = ~ type) |&gt;\n  as_tibble()\n\nmeans\n\n\n\nTask: fill in the blanks\n\n\nMake a figure of the estimated means with their 95% intervals over the faint raw data, and save it. Name the three columns of means that hold the mean and the lower and upper limits.\n\n\n\nmeans |&gt;\n  ggplot(aes(x = type, y = ____)) +\n  geom_jitter(data = dros_clean,\n              aes(x = type, y = longevity),\n              width = 0.1, alpha = 0.2) +\n  geom_pointrange(aes(ymin = ____, ymax = ____)) +\n  labs(x = \"Type of female companion\",\n       y = \"Lifespan (days)\") +\n  theme_classic()\n\nggsave(\"figures/fly_means_ci.png\", width = 6, height = 4)\n\n\nShow solutionmeans |&gt;\n  ggplot(aes(x = type, y = emmean)) +\n  geom_jitter(data = dros_clean,\n              aes(x = type, y = longevity),\n              width = 0.1, alpha = 0.2) +\n  geom_pointrange(aes(ymin = lower.CL, ymax = upper.CL)) +\n  labs(x = \"Type of female companion\",\n       y = \"Lifespan (days)\") +\n  theme_classic()\n\nggsave(\"figures/fly_means_ci.png\", width = 6, height = 4)\n\n\nggplot2::ggsave() saves the most recent plot. It fails if the figures folder does not exist, so create the folder first.\nThe figure shows means. The differences between the groups, which are what the question is about, are clearer in a plot of the effects themselves.\n\nbroom::tidy(final_model, conf.int = TRUE) |&gt;\n  filter(str_starts(term, \"type\")) |&gt;\n  ggplot(aes(x = estimate, y = term)) +\n  geom_pointrange(aes(xmin = conf.low, xmax = conf.high)) +\n  geom_vline(xintercept = 0, linetype = \"dashed\") +\n  labs(x = \"Difference in mean lifespan from Control (days, with 95% CI)\",\n       y = NULL)\n\n\n\nTask: make a judgement\n\n\nWrite a comment in your script answering each question, using your own output.\n\nUsing the lower and upper limits of the Virgin − Control interval, what are the smallest and largest effects compatible with the data? Would even the smallest one matter to a fly that lives for a few weeks?\nDoes the Inseminated − Control interval show that inseminated females have no effect? What does it show instead?\nCompare your figure with your Part E sketch. What did you predict correctly, and what surprised you?\n\n\n\n\n\n\n\n\n\nImportantRecord for Blackboard\n\n\n\nYour saved figure fly_means_ci.png.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#activity-6-write-your-results-and-post-to-the-board-about-5-minutes",
+    "href": "presenting-analysis.html#activity-6-write-your-results-and-post-to-the-board-about-5-minutes",
+    "title": "Presenting an analysis",
+    "section": "Activity 6: Write your results and post to the board (about 5 minutes)",
+    "text": "Activity 6: Write your results and post to the board (about 5 minutes)\nWorksheet needed: Part C (the errors to avoid) and Part D (your plan).\n\n\nTask: write the results\n\n\nWrite a results paragraph of about 150 words. It should:\n\nname the model you report, and why you chose it over your plan or the best model;\ngive the estimated mean lifespan of each type with its 95% CI;\ngive the Virgin − Control and Inseminated − Control differences, each in days with its 95% CI, and say what they mean biologically;\nsay what the model checks showed, and mention any deviation from your plan;\navoid every error you found in Part C.\n\nThere is no example answer. Your paragraph is marked on whether it matches your plan, your log, your judgements and your figure.\n\n\nThen post your board number to the class board: the model you reported, and its Virgin − Control estimate with 95% CI. Look at the whole board. Do models that include body size give narrower intervals? Do the estimates from different models differ by more than their intervals’ width?\n\n\n\n\n\n\nImportantRecord for Blackboard\n\n\n\nYour results paragraph, and your board number with the model it came from.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#explanation-slip-5-minutes-laptops-closed",
+    "href": "presenting-analysis.html#explanation-slip-5-minutes-laptops-closed",
+    "title": "Presenting an analysis",
+    "section": "Explanation slip (5 minutes, laptops closed)",
+    "text": "Explanation slip (5 minutes, laptops closed)\nClose your laptop. A prompt will appear on the screen. Write three or four sentences by hand on the slip you are given. A demonstrator will initial your slip; photograph it before you hand it in. If you have an agreed adjustment, you may type the slip on your laptop under supervision.\n\n\n\n\n\n\nImportantRecord for Blackboard\n\n\n\nA photograph of your initialled explanation slip.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#if-you-finish-early-optional",
+    "href": "presenting-analysis.html#if-you-finish-early-optional",
+    "title": "Presenting an analysis",
+    "section": "If you finish early (optional)",
+    "text": "If you finish early (optional)\n\n\n\n\n\n\nNoteMean-centring body size\n\n\n\n\n\nIn the best model, the intercept is the predicted lifespan of a Control male with a thorax of 0 mm, which is impossible. Centring thorax moves the intercept to a male of average size. The estimate for typeVirgin does not change.\n\ndros_clean &lt;- dros_clean |&gt;\n  mutate(thorax_c = thorax - mean(thorax))\n\nmodel_total_precise_c &lt;- lm(longevity ~ type + thorax_c, data = dros_clean)\n\nsummary(model_total_precise_c)\n\n\n\n\n\n\n\n\n\n\nNoteDoes the number of partners change the effect of type?\n\n\n\n\n\nThis extension uses the code from the original complex-models chapter. Because the design is non-factorial, the factors are relevelled so that the intercept is Virgin males with 1 partner, a combination that exists.\n\ndros_clean3 &lt;- dros_clean |&gt;\n  mutate(type = fct_relevel(type, \"Virgin\"),\n         partners = fct_relevel(factor(partners), \"1\"))\n\nflyls3 &lt;- lm(longevity ~ type +\n               thorax +\n               partners +\n               type:thorax +\n               type:partners,\n             data = dros_clean3)\n\nsummary(flyls3)\n\ndrop1(flyls3, test = \"F\")\n\nSome coefficients are NA because the combinations they would describe do not exist. drop1() removes each term in turn and compares the smaller model with the full one using an F-test, as in the interactions session.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#summary",
+    "href": "presenting-analysis.html#summary",
+    "title": "Presenting an analysis",
+    "section": "Summary",
+    "text": "Summary\nBefore fitting a model, decide which variables belong in it by asking two questions of each: could the treatment have changed it, and could it affect the response? Leave out variables the treatment could have changed, and variables that are part of the treatment itself. Variables that affect the response but were fixed before the treatment may be included to make the estimates more precise.\nWrite the plan before you see the data, and record every change with its reason. Check the model before you report from it, and argue your judgement from what the plots show.\nReport effects as estimates with 95% confidence intervals and units, not p-values alone. A p-value depends on sample size and says nothing about how big an effect is. An interval that includes zero shows uncertainty, not the absence of an effect. Only the estimate in real units lets a reader judge whether an effect matters.",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
+    "objectID": "presenting-analysis.html#references",
+    "href": "presenting-analysis.html#references",
+    "title": "Presenting an analysis",
+    "section": "References",
+    "text": "References\nPartridge L, Farquhar M (1981) Sexual activity reduces lifespan of male fruitflies. Nature 294: 580–582. https://doi.org/10.1038/294580a0",
+    "crumbs": [
+      "Week Ten",
+      "Presenting an analysis"
+    ]
+  },
+  {
     "objectID": "projects.html",
     "href": "projects.html",
     "title": "Appendix A — Project workflows",
