@@ -347,7 +347,7 @@ Write a comment in your script answering each question, using your own output.
 Your saved figure `fly_means_ci.png`.
 :::
 
-## Activity 6: Write your results and post to the board (about 5 minutes)
+## Activity 6: Write your results 
 
 **Worksheet needed:** Part C (the errors to avoid) and Part D (your plan).
 
@@ -371,7 +371,6 @@ There is no example answer. Your paragraph is marked on whether it matches your 
 ::::
 :::
 
-Then post your board number to the class board: the model you reported, and its Virgin − Control estimate with 95% CI. Look at the whole board. Do models that include body size give narrower intervals? Do the estimates from different models differ by more than their intervals' width?
 
 ::: {.callout-important}
 ## Record for Blackboard
@@ -379,15 +378,6 @@ Then post your board number to the class board: the model you reported, and its 
 Your results paragraph, and your board number with the model it came from.
 :::
 
-## Explanation slip (5 minutes, laptops closed)
-
-Close your laptop. A prompt will appear on the screen. Write three or four sentences by hand on the slip you are given. A demonstrator will initial your slip; photograph it before you hand it in. If you have an agreed adjustment, you may type the slip on your laptop under supervision.
-
-::: {.callout-important}
-## Record for Blackboard
-
-A photograph of your initialled explanation slip.
-:::
 
 ## If you finish early (optional)
 
